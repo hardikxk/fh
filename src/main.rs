@@ -1,7 +1,18 @@
 use std::{env, fs, io::{self, BufWriter, Write}, path::{Path, PathBuf}, process, vec};
 
+fn help() {
+    println!("Effortless file searching for agents and humans.");
+    usage();
+    process::exit(0)
+}
+
+fn version() {
+    println!("`fx` version: 0.1");
+    process::exit(0)
+}
+
 fn usage() {
-    println!("Usage: `fx <filename> -[options]`")
+    println!("Usage: `fx -[options] <filename>`")
 }
 
 fn search(filename: &str, root: &Path, _out: &mut dyn Write) -> io::Result<()> {
@@ -55,9 +66,15 @@ fn main() {
     }
 
     // filename is supposed to be first argument
-    let filename = &args[1];
+    let arg = args[1].as_str();
+    let filename = &arg;
 
-    println!("FILE NAME SEARCHING FOR>>>{}", filename);
+    match arg {
+        "-h" => help(),
+        "-v" => version(),
+        s if s.starts_with('-') => usage(),
+        _ => println!("FILE NAME SEARCHING FOR>>> {}", filename)
+    }
 
     let stdout = io::stdout();
     let mut out = BufWriter::new(stdout.lock());
