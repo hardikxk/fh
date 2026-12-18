@@ -1,13 +1,18 @@
-use std::{env, fs, io::{self, BufWriter, Write}, path::{Path, PathBuf}, process, vec};
+use std::{
+    env, fs,
+    io::{self, BufWriter, Write},
+    path::{Path, PathBuf},
+    process,
+};
 
 fn help() {
-    println!("Effortless file searching for agents and humans.");
+    println!("fh: Effortless file searching for agents and humans.");
     usage();
     process::exit(0)
 }
 
 fn version() {
-    println!("`fh` version: 0.1");
+    println!("fh {}", env!("CARGO_PKG_VERSION"));
     process::exit(0)
 }
 
@@ -15,7 +20,7 @@ fn usage() {
     println!("Usage: `fh -[options] <filename>`")
 }
 
-fn search(filename: &str, root: &Path, _out: &mut dyn Write) -> io::Result<()> {
+fn search(filename: &str, root: &Path, out: &mut dyn Write) -> io::Result<()> {
     let mut stack = vec![root.to_path_buf()];
 
     while let Some(dir) = stack.pop() {
@@ -42,7 +47,7 @@ fn search(filename: &str, root: &Path, _out: &mut dyn Write) -> io::Result<()> {
             if let Some(file_name) = file.file_name().to_str() {
                 if file_name.contains(filename) {
                     let res = path.strip_prefix(".").unwrap_or(&path);
-                    writeln!(_out, "fOUND: {}", res.display())?;
+                    writeln!(out, "fOUND: {}", res.display())?;
                 }
             }
 
@@ -53,7 +58,7 @@ fn search(filename: &str, root: &Path, _out: &mut dyn Write) -> io::Result<()> {
             }
         }
     }
-    _out.flush()
+    out.flush()
 }
 
 fn main() {
@@ -72,8 +77,11 @@ fn main() {
     match arg {
         "-h" => help(),
         "-v" => version(),
-        s if s.starts_with('-') => usage(),
-        _ => println!("FILE NAME SEARCHING FOR>>> {}", filename)
+        s if s.starts_with('-') => {
+            usage();
+            process::exit(1)
+        },
+        _ => println!("FILE NAME SEARCHING FOR>>> {}", filename),
     }
 
     let stdout = io::stdout();
