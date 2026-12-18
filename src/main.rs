@@ -7,12 +7,12 @@ fn help() {
 }
 
 fn version() {
-    println!("`fx` version: 0.1");
+    println!("`fh` version: 0.1");
     process::exit(0)
 }
 
 fn usage() {
-    println!("Usage: `fx -[options] <filename>`")
+    println!("Usage: `fh -[options] <filename>`")
 }
 
 fn search(filename: &str, root: &Path, _out: &mut dyn Write) -> io::Result<()> {
@@ -22,7 +22,7 @@ fn search(filename: &str, root: &Path, _out: &mut dyn Write) -> io::Result<()> {
         let entries = match fs::read_dir(&dir) {
             Ok(entries) => entries,
             Err(e) => {
-                println!("fx: `{}`: {e}", dir.display());
+                println!("fh: `{}`: {e}", dir.display());
                 continue;
             }
         };
