@@ -1,4 +1,5 @@
-# fh
+[![Crates.io](https://img.shields.io/crates/v/fh.svg)](https://crates.io/crates/fh)
+[![Listed in ToolIndex](https://toolindex.org/badges/toolindex.svg)](https://toolindex.org/)
 
 <p align="center">
   <img src="logo.svg" alt="fh logo" width="160"/>
