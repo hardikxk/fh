@@ -1,5 +1,9 @@
 # fh
 
+<p align="center">
+  <img src="logo.svg" alt="fh logo" width="160"/>
+</p>
+
 Effortless file searching for agents and humans. `fh` is aimed to be the
 fastest agent and human friendly utility for finding and searching for
 files on your machine.
